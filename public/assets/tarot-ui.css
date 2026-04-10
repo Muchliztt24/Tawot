@@ -1,0 +1,917 @@
+:root {
+    --tarot-bg: #120f1f;
+    --tarot-bg-soft: #201936;
+    --tarot-surface: rgba(19, 15, 35, 0.82);
+    --tarot-border: rgba(255, 222, 168, 0.18);
+    --tarot-text: #f6eddc;
+    --tarot-muted: #d8ccb4;
+    --tarot-gold: #f0c56e;
+    --tarot-pink: #ee8daf;
+    --tarot-aqua: #88dbd4;
+    --tarot-upright-core: #b9fff5;
+    --tarot-upright-glow: rgba(136, 219, 212, 0.85);
+    --tarot-reversed-core: #ffd2e2;
+    --tarot-reversed-glow: rgba(238, 141, 175, 0.82);
+}
+
+body.tarot-body {
+    min-height: 100vh;
+    color: var(--tarot-text);
+    font-family: "DM Sans", sans-serif;
+    background:
+        radial-gradient(circle at top, rgba(136, 219, 212, 0.14), transparent 26%),
+        radial-gradient(circle at 20% 10%, rgba(238, 141, 175, 0.18), transparent 22%),
+        linear-gradient(180deg, #2b2148 0%, #171325 52%, #0e0b18 100%);
+}
+
+body.loader-active {
+    overflow: hidden;
+}
+
+.tarot-title,
+.tarot-section-title,
+.tarot-card-title {
+    font-family: "Cormorant Garamond", serif;
+    letter-spacing: 0.02em;
+}
+
+.tarot-title {
+    line-height: 0.95;
+}
+
+.hero-shell,
+.spread-card,
+.summary-box,
+.deck-panel,
+.stat-box {
+    background: var(--tarot-surface);
+    border: 1px solid var(--tarot-border);
+    box-shadow: 0 22px 80px rgba(0, 0, 0, 0.34);
+    backdrop-filter: blur(14px);
+}
+
+.hero-kicker,
+.tracking {
+    color: var(--tarot-gold);
+    letter-spacing: 0.22em;
+}
+
+.tarot-copy,
+.position-pill,
+.meta-pill,
+.keyword-pill {
+    color: var(--tarot-muted);
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--tarot-gold);
+}
+
+.stat-label {
+    font-size: 0.92rem;
+}
+
+.visual-shell {
+    position: relative;
+    width: min(300px, 72vw);
+    aspect-ratio: 3 / 5;
+}
+
+.moon-glow {
+    position: absolute;
+    inset: 18% 18% auto auto;
+    width: 170px;
+    height: 170px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(255, 226, 168, 0.95) 0%, rgba(240, 197, 110, 0.18) 54%, transparent 72%);
+    filter: blur(6px);
+}
+
+.deck-stack {
+    position: absolute;
+    inset: 0;
+}
+
+.deck-stack img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 28px;
+}
+
+.deck-stack img:nth-child(1) {
+    transform: rotate(-9deg) translate(-18px, 20px);
+}
+
+.deck-stack img:nth-child(2) {
+    transform: rotate(8deg) translate(18px, 10px);
+}
+
+.deck-stack img:nth-child(3) {
+    transform: rotate(-1deg);
+}
+
+.position-pill,
+.meta-pill,
+.keyword-pill {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-pink {
+    color: #fff;
+    background: linear-gradient(135deg, #ee8daf 0%, #c66bf4 100%);
+    border: 0;
+}
+
+.btn-pink:hover,
+.btn-pink:focus {
+    color: #fff;
+    background: linear-gradient(135deg, #ec7ea4 0%, #b45ef0 100%);
+}
+
+.deck-preview,
+.card-frame {
+    max-width: 220px;
+}
+
+.card-frame {
+    transition: transform 0.6s ease;
+}
+
+.card-frame.is-reversed {
+    transform: rotate(180deg);
+}
+
+.spread-board {
+    position: relative;
+    min-height: 520px;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at center, rgba(240, 197, 110, 0.08) 0%, transparent 42%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+    border: 1px dashed rgba(255, 226, 168, 0.12);
+    overflow: hidden;
+}
+
+.spread-board-shell {
+    position: relative;
+}
+
+.spread-board-hint {
+    position: sticky;
+    top: 10px;
+    z-index: 3;
+    width: fit-content;
+    margin: 0 0 10px auto;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(240, 197, 110, 0.12);
+    border: 1px solid rgba(240, 197, 110, 0.12);
+    color: var(--tarot-gold);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.spread-board-scroll {
+    max-height: 72vh;
+    overflow: auto;
+    padding-right: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(240, 197, 110, 0.45) rgba(255, 255, 255, 0.06);
+}
+
+.spread-board-scroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.spread-board-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 999px;
+}
+
+.spread-board-scroll::-webkit-scrollbar-thumb {
+    background: rgba(240, 197, 110, 0.45);
+    border-radius: 999px;
+}
+
+.spread-board::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+}
+
+.spread-energy {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.spread-energy__path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: d 0.45s ease, opacity 0.45s ease;
+}
+
+.spread-energy__path--base {
+    stroke: rgba(255, 226, 168, 0.16);
+    stroke-width: 1.25;
+    filter: drop-shadow(0 0 6px rgba(240, 197, 110, 0.1));
+}
+
+.spread-energy__path--active {
+    stroke: rgba(136, 219, 212, 0.78);
+    stroke-width: 1.8;
+    opacity: 0;
+    filter:
+        drop-shadow(0 0 8px rgba(136, 219, 212, 0.4))
+        drop-shadow(0 0 16px rgba(240, 197, 110, 0.32));
+}
+
+.spread-node {
+    position: absolute;
+    width: 132px;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.spread-node__magic {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 170px;
+    height: 170px;
+    transform: translate(-50%, -54%);
+    pointer-events: none;
+    opacity: 0;
+    --particle-core: #fff7cb;
+    --particle-glow: rgba(240, 197, 110, 0.7);
+}
+
+.spread-node__magic span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: radial-gradient(circle, var(--particle-core) 0%, var(--particle-glow) 65%, rgba(240, 197, 110, 0) 100%);
+    box-shadow: 0 0 14px var(--particle-glow);
+}
+
+.spread-node__magic.is-upright {
+    --particle-core: var(--tarot-upright-core);
+    --particle-glow: var(--tarot-upright-glow);
+}
+
+.spread-node__magic.is-reversed {
+    --particle-core: var(--tarot-reversed-core);
+    --particle-glow: var(--tarot-reversed-glow);
+}
+
+.spread-node__magic span:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg) translateY(-62px); }
+.spread-node__magic span:nth-child(2) { transform: translate(-50%, -50%) rotate(60deg) translateY(-68px); }
+.spread-node__magic span:nth-child(3) { transform: translate(-50%, -50%) rotate(120deg) translateY(-60px); }
+.spread-node__magic span:nth-child(4) { transform: translate(-50%, -50%) rotate(180deg) translateY(-66px); }
+.spread-node__magic span:nth-child(5) { transform: translate(-50%, -50%) rotate(240deg) translateY(-58px); }
+.spread-node__magic span:nth-child(6) { transform: translate(-50%, -50%) rotate(300deg) translateY(-70px); }
+
+.spread-node__number {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--tarot-gold) 0%, #ffe6b4 100%);
+    color: #281d35;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+}
+
+.spread-node__card {
+    width: 100px;
+    margin: 0 auto 10px;
+    transition: transform 0.5s ease;
+}
+
+.spread-node.is-latest-open .spread-node__card {
+    animation: mysticReveal 1.15s ease-out both;
+    box-shadow: 0 0 0 rgba(240, 197, 110, 0);
+}
+
+.spread-node.is-latest-open .spread-node__magic {
+    animation: magicPulse 1.2s ease-out both;
+}
+
+.spread-node.is-latest-open .spread-node__magic span {
+    animation: magicParticle 1.2s ease-out both;
+}
+
+.spread-node[data-orientation="upright"] .spread-node__number {
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.24),
+        0 0 18px rgba(136, 219, 212, 0.32);
+}
+
+.spread-node[data-orientation="reversed"] .spread-node__number {
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.24),
+        0 0 18px rgba(238, 141, 175, 0.32);
+}
+
+.spread-board.has-active-energy .spread-energy__path--active {
+    opacity: 1;
+    animation: energyFlow 2.6s linear infinite;
+}
+
+#mystic-spread:target .spread-node.is-latest-open .spread-node__card {
+    animation: mysticReveal 1.4s ease-out both;
+}
+
+#mystic-spread:target .spread-node.is-latest-open .spread-node__magic {
+    animation: magicPulse 1.45s ease-out both;
+}
+
+#mystic-spread:target .spread-node.is-latest-open .spread-node__magic span {
+    animation: magicParticle 1.45s ease-out both;
+}
+
+.spread-node__card.is-reversed {
+    transform: rotate(180deg);
+}
+
+.spread-node__card img {
+    width: 100%;
+    border-radius: 16px;
+}
+
+.spread-node__label {
+    max-width: 140px;
+    margin: 0 auto;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: var(--tarot-text);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.spread-node.is-hidden .spread-node__card {
+    filter: saturate(0.85) brightness(0.88);
+}
+
+.spread-layout--single-card { min-height: 360px; }
+.spread-layout--single-card .spread-node--1 { left: 50%; top: 52%; }
+
+.spread-layout--three-card,
+.spread-layout--love-bridge,
+.spread-layout--mind-body-spirit { min-height: 380px; }
+.spread-layout--three-card .spread-node--1,
+.spread-layout--love-bridge .spread-node--1,
+.spread-layout--mind-body-spirit .spread-node--1 { left: 22%; top: 52%; }
+.spread-layout--three-card .spread-node--2,
+.spread-layout--love-bridge .spread-node--2,
+.spread-layout--mind-body-spirit .spread-node--2 { left: 50%; top: 48%; }
+.spread-layout--three-card .spread-node--3,
+.spread-layout--love-bridge .spread-node--3,
+.spread-layout--mind-body-spirit .spread-node--3 { left: 78%; top: 52%; }
+
+.spread-layout--four-element { min-height: 480px; }
+.spread-layout--four-element .spread-node--1 { left: 50%; top: 22%; }
+.spread-layout--four-element .spread-node--2 { left: 24%; top: 52%; }
+.spread-layout--four-element .spread-node--3 { left: 76%; top: 52%; }
+.spread-layout--four-element .spread-node--4 { left: 50%; top: 82%; }
+
+.spread-layout--the-cross { min-height: 500px; }
+.spread-layout--the-cross .spread-node--1 { left: 50%; top: 22%; }
+.spread-layout--the-cross .spread-node--2 { left: 24%; top: 52%; }
+.spread-layout--the-cross .spread-node--3 { left: 76%; top: 52%; }
+.spread-layout--the-cross .spread-node--4 { left: 50%; top: 82%; }
+
+.spread-layout--safe-passage { min-height: 460px; }
+.spread-layout--safe-passage .spread-node--1 { left: 12%; top: 72%; }
+.spread-layout--safe-passage .spread-node--2 { left: 30%; top: 42%; }
+.spread-layout--safe-passage .spread-node--3 { left: 50%; top: 24%; }
+.spread-layout--safe-passage .spread-node--4 { left: 70%; top: 42%; }
+.spread-layout--safe-passage .spread-node--5 { left: 88%; top: 72%; }
+
+.spread-layout--horseshoe,
+.spread-layout--the-week-ahead { min-height: 480px; }
+.spread-layout--horseshoe .spread-node--1,
+.spread-layout--the-week-ahead .spread-node--1 { left: 12%; top: 74%; }
+.spread-layout--horseshoe .spread-node--2,
+.spread-layout--the-week-ahead .spread-node--2 { left: 24%; top: 48%; }
+.spread-layout--horseshoe .spread-node--3,
+.spread-layout--the-week-ahead .spread-node--3 { left: 38%; top: 28%; }
+.spread-layout--horseshoe .spread-node--4,
+.spread-layout--the-week-ahead .spread-node--4 { left: 50%; top: 20%; }
+.spread-layout--horseshoe .spread-node--5,
+.spread-layout--the-week-ahead .spread-node--5 { left: 62%; top: 28%; }
+.spread-layout--horseshoe .spread-node--6,
+.spread-layout--the-week-ahead .spread-node--6 { left: 76%; top: 48%; }
+.spread-layout--horseshoe .spread-node--7,
+.spread-layout--the-week-ahead .spread-node--7 { left: 88%; top: 74%; }
+
+.spread-layout--tree-of-life { min-height: 820px; }
+.spread-layout--tree-of-life .spread-node--1 { left: 50%; top: 10%; }
+.spread-layout--tree-of-life .spread-node--2 { left: 34%; top: 20%; }
+.spread-layout--tree-of-life .spread-node--3 { left: 66%; top: 20%; }
+.spread-layout--tree-of-life .spread-node--4 { left: 30%; top: 38%; }
+.spread-layout--tree-of-life .spread-node--5 { left: 70%; top: 38%; }
+.spread-layout--tree-of-life .spread-node--6 { left: 50%; top: 50%; }
+.spread-layout--tree-of-life .spread-node--7 { left: 30%; top: 65%; }
+.spread-layout--tree-of-life .spread-node--8 { left: 70%; top: 65%; }
+.spread-layout--tree-of-life .spread-node--9 { left: 50%; top: 78%; }
+.spread-layout--tree-of-life .spread-node--10 { left: 50%; top: 92%; }
+
+.spread-layout--zodiac-spread { min-height: 720px; }
+.spread-layout--zodiac-spread .spread-node--1 { left: 18%; top: 62%; }
+.spread-layout--zodiac-spread .spread-node--2 { left: 28%; top: 78%; }
+.spread-layout--zodiac-spread .spread-node--3 { left: 41%; top: 88%; }
+.spread-layout--zodiac-spread .spread-node--4 { left: 59%; top: 88%; }
+.spread-layout--zodiac-spread .spread-node--5 { left: 72%; top: 78%; }
+.spread-layout--zodiac-spread .spread-node--6 { left: 82%; top: 62%; }
+.spread-layout--zodiac-spread .spread-node--7 { left: 82%; top: 38%; }
+.spread-layout--zodiac-spread .spread-node--8 { left: 72%; top: 22%; }
+.spread-layout--zodiac-spread .spread-node--9 { left: 59%; top: 12%; }
+.spread-layout--zodiac-spread .spread-node--10 { left: 41%; top: 12%; }
+.spread-layout--zodiac-spread .spread-node--11 { left: 28%; top: 22%; }
+.spread-layout--zodiac-spread .spread-node--12 { left: 18%; top: 38%; }
+
+.spread-layout--celtic-cross { min-height: 760px; }
+.spread-layout--celtic-cross .spread-node--1 { left: 34%; top: 42%; }
+.spread-layout--celtic-cross .spread-node--2 { left: 34%; top: 42%; }
+.spread-layout--celtic-cross .spread-node--2 .spread-node__card { transform: rotate(90deg); }
+.spread-layout--celtic-cross .spread-node--2 .spread-node__card.is-reversed { transform: rotate(270deg); }
+.spread-layout--celtic-cross .spread-node--3 { left: 34%; top: 66%; }
+.spread-layout--celtic-cross .spread-node--4 { left: 16%; top: 42%; }
+.spread-layout--celtic-cross .spread-node--5 { left: 34%; top: 18%; }
+.spread-layout--celtic-cross .spread-node--6 { left: 52%; top: 42%; }
+.spread-layout--celtic-cross .spread-node--7 { left: 78%; top: 74%; }
+.spread-layout--celtic-cross .spread-node--8 { left: 78%; top: 56%; }
+.spread-layout--celtic-cross .spread-node--9 { left: 78%; top: 38%; }
+.spread-layout--celtic-cross .spread-node--10 { left: 78%; top: 20%; }
+
+.spread-layout--year-ahead { min-height: 700px; }
+.spread-layout--year-ahead .spread-node--1 { left: 20%; top: 18%; }
+.spread-layout--year-ahead .spread-node--2 { left: 40%; top: 18%; }
+.spread-layout--year-ahead .spread-node--3 { left: 60%; top: 18%; }
+.spread-layout--year-ahead .spread-node--4 { left: 80%; top: 18%; }
+.spread-layout--year-ahead .spread-node--5 { left: 20%; top: 42%; }
+.spread-layout--year-ahead .spread-node--6 { left: 40%; top: 42%; }
+.spread-layout--year-ahead .spread-node--7 { left: 60%; top: 42%; }
+.spread-layout--year-ahead .spread-node--8 { left: 80%; top: 42%; }
+.spread-layout--year-ahead .spread-node--9 { left: 20%; top: 66%; }
+.spread-layout--year-ahead .spread-node--10 { left: 40%; top: 66%; }
+.spread-layout--year-ahead .spread-node--11 { left: 60%; top: 66%; }
+.spread-layout--year-ahead .spread-node--12 { left: 80%; top: 66%; }
+
+.spread-layout--the-tetraktys { min-height: 760px; }
+.spread-layout--the-tetraktys .spread-node--1 { left: 50%; top: 12%; }
+.spread-layout--the-tetraktys .spread-node--2 { left: 40%; top: 28%; }
+.spread-layout--the-tetraktys .spread-node--3 { left: 60%; top: 28%; }
+.spread-layout--the-tetraktys .spread-node--4 { left: 30%; top: 48%; }
+.spread-layout--the-tetraktys .spread-node--5 { left: 50%; top: 48%; }
+.spread-layout--the-tetraktys .spread-node--6 { left: 70%; top: 48%; }
+.spread-layout--the-tetraktys .spread-node--7 { left: 20%; top: 72%; }
+.spread-layout--the-tetraktys .spread-node--8 { left: 40%; top: 72%; }
+.spread-layout--the-tetraktys .spread-node--9 { left: 60%; top: 72%; }
+.spread-layout--the-tetraktys .spread-node--10 { left: 80%; top: 72%; }
+
+.slot-hidden {
+    border-style: dashed;
+}
+
+.summary-box {
+    scroll-margin-top: 24px;
+}
+
+.spread-omen {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 24px;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 50% 24%, rgba(240, 197, 110, 0.14) 0%, transparent 36%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+    border: 1px solid rgba(240, 197, 110, 0.14);
+}
+
+.spread-omen__smoke {
+    position: absolute;
+    inset: auto 0 0;
+    height: 140px;
+    pointer-events: none;
+}
+
+.spread-omen__smoke span {
+    position: absolute;
+    bottom: -10px;
+    width: 170px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(216, 204, 180, 0.08) 38%, rgba(216, 204, 180, 0) 74%);
+    filter: blur(10px);
+    animation: smokeDrift 7s ease-in-out infinite;
+}
+
+.spread-omen__smoke span:nth-child(1) { left: 8%; animation-delay: 0s; }
+.spread-omen__smoke span:nth-child(2) { left: 38%; animation-delay: 1.6s; }
+.spread-omen__smoke span:nth-child(3) { left: 66%; animation-delay: 3.2s; }
+
+.spread-omen__stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.spread-omen__stars span {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, #fff7d0 0%, rgba(255, 247, 208, 0.95) 40%, rgba(255, 247, 208, 0) 72%);
+    border-radius: 999px;
+    box-shadow: 0 0 16px rgba(255, 231, 180, 0.55);
+    animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+.spread-omen__stars span:nth-child(1) { top: 18%; left: 12%; animation-delay: 0.2s; }
+.spread-omen__stars span:nth-child(2) { top: 28%; left: 26%; animation-delay: 1s; }
+.spread-omen__stars span:nth-child(3) { top: 16%; left: 52%; animation-delay: 0.6s; }
+.spread-omen__stars span:nth-child(4) { top: 34%; left: 68%; animation-delay: 1.4s; }
+.spread-omen__stars span:nth-child(5) { top: 22%; left: 82%; animation-delay: 0.9s; }
+.spread-omen__stars span:nth-child(6) { top: 42%; left: 90%; animation-delay: 1.8s; }
+
+.fan-wrap {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 12px 0 22px;
+}
+
+.fan-strip {
+    min-width: max-content;
+    padding: 2rem 1.5rem 1rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.fan-card-button {
+    width: 84px;
+    margin-left: -48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    transform-origin: bottom center;
+    transform: translateY(var(--fan-lift)) rotate(var(--fan-rotation));
+    transition: transform 0.25s ease, filter 0.25s ease;
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.28));
+}
+
+.fan-card-button:first-child {
+    margin-left: 0;
+}
+
+.fan-card-button img {
+    width: 100%;
+    border-radius: 14px;
+}
+
+.fan-card-button:hover:not(:disabled),
+.fan-card-button:focus-visible:not(:disabled) {
+    transform: translateY(calc(var(--fan-lift) - 16px)) rotate(var(--fan-rotation));
+    z-index: 3;
+}
+
+.fan-card-button:disabled,
+.fan-card-button.disabled {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.empty-fan {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.tarot-modal {
+    background: linear-gradient(180deg, rgba(31, 24, 52, 0.98) 0%, rgba(15, 11, 24, 0.98) 100%);
+    color: var(--tarot-text);
+    box-shadow: 0 22px 80px rgba(0, 0, 0, 0.4);
+}
+
+.ritual-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(7, 5, 14, 0.82);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.ritual-loader.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.ritual-loader__inner {
+    width: min(420px, 100%);
+    padding: 32px 28px;
+    text-align: center;
+    border-radius: 28px;
+    background: linear-gradient(180deg, rgba(34, 26, 55, 0.95) 0%, rgba(17, 12, 28, 0.95) 100%);
+    border: 1px solid rgba(255, 226, 168, 0.16);
+    box-shadow: 0 24px 90px rgba(0, 0, 0, 0.45);
+}
+
+.ritual-loader__title {
+    color: var(--tarot-gold);
+    font-size: 1.6rem;
+    font-family: "Cormorant Garamond", serif;
+}
+
+.ritual-loader__text {
+    color: var(--tarot-muted);
+}
+
+.candle-scene {
+    position: relative;
+    width: 150px;
+    height: 190px;
+    margin: 0 auto 18px;
+}
+
+.candle-glow {
+    position: absolute;
+    left: 50%;
+    top: 12px;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 215, 140, 0.88) 0%, rgba(255, 182, 90, 0.18) 58%, transparent 76%);
+    transform: translateX(-50%);
+    animation: candleGlow 1.8s ease-in-out infinite;
+}
+
+.candle-flame {
+    position: absolute;
+    left: 50%;
+    top: 18px;
+    width: 34px;
+    height: 54px;
+    transform: translateX(-50%);
+}
+
+.flame {
+    position: absolute;
+    inset: 0;
+    border-radius: 50% 50% 48% 48%;
+    transform-origin: center bottom;
+    animation: flicker 1.1s ease-in-out infinite;
+}
+
+.flame-core {
+    width: 18px;
+    height: 30px;
+    left: 8px;
+    top: 12px;
+    background: linear-gradient(180deg, #fff7ca 0%, #ffc24d 100%);
+    box-shadow: 0 0 18px rgba(255, 222, 156, 0.65);
+}
+
+.flame-outer {
+    background: linear-gradient(180deg, #fff4c9 0%, #ff9b29 52%, #ff5c3a 100%);
+    clip-path: polygon(50% 0%, 78% 26%, 90% 58%, 72% 100%, 28% 100%, 10% 58%, 22% 26%);
+}
+
+.candle-body {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    width: 64px;
+    height: 98px;
+    border-radius: 18px 18px 12px 12px;
+    background: linear-gradient(180deg, #fbefe0 0%, #f4d7b7 56%, #d8b18a 100%);
+    transform: translateX(-50%);
+    box-shadow: inset -10px 0 14px rgba(117, 81, 45, 0.16);
+}
+
+.candle-body::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -8px;
+    width: 12px;
+    height: 18px;
+    border-radius: 999px;
+    background: #2f221d;
+    transform: translateX(-50%);
+}
+
+.candle-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    width: 110px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.26);
+    transform: translateX(-50%);
+    filter: blur(6px);
+}
+
+@keyframes flicker {
+    0% { transform: translateY(0) rotate(-2deg) scale(0.98); }
+    25% { transform: translateY(-1px) rotate(2deg) scale(1.04); }
+    50% { transform: translateY(0) rotate(-1deg) scale(0.96); }
+    75% { transform: translateY(-2px) rotate(3deg) scale(1.06); }
+    100% { transform: translateY(0) rotate(-2deg) scale(0.99); }
+}
+
+@keyframes candleGlow {
+    0% { transform: translateX(-50%) scale(0.95); opacity: 0.7; }
+    50% { transform: translateX(-50%) scale(1.08); opacity: 1; }
+    100% { transform: translateX(-50%) scale(0.95); opacity: 0.72; }
+}
+
+@keyframes mysticReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.74) rotate(-8deg);
+        filter: brightness(1.4) saturate(1.25);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1.06) rotate(2deg);
+        filter: brightness(1.25) saturate(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+        filter: brightness(1) saturate(1);
+    }
+}
+
+@keyframes magicPulse {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -54%) scale(0.4);
+    }
+    35% {
+        opacity: 1;
+        transform: translate(-50%, -54%) scale(1.1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -54%) scale(1.6);
+    }
+}
+
+@keyframes magicParticle {
+    0% {
+        opacity: 0;
+        filter: blur(0);
+    }
+    25% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        filter: blur(2px);
+    }
+}
+
+@keyframes smokeDrift {
+    0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.8);
+    }
+    20% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-46px) scale(1.25);
+    }
+}
+
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.7);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes energyFlow {
+    0% {
+        stroke-dasharray: 14 12;
+        stroke-dashoffset: 52;
+    }
+    100% {
+        stroke-dasharray: 14 12;
+        stroke-dashoffset: 0;
+    }
+}
+
+.tarot-progress {
+    height: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.tarot-progress .progress-bar {
+    background: linear-gradient(90deg, var(--tarot-aqua) 0%, var(--tarot-gold) 100%);
+}
+
+[data-reading-page].is-shuffling .deck-preview {
+    animation: shuffle-pulse 0.85s ease;
+}
+
+@keyframes shuffle-pulse {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-8deg) translateY(-4px); }
+    50% { transform: rotate(8deg) translateY(3px); }
+    75% { transform: rotate(-4deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@media (max-width: 991.98px) {
+    .visual-shell {
+        margin-inline: auto;
+    }
+
+    .spread-board-hint {
+        position: static;
+        margin-right: 0;
+        margin-bottom: 12px;
+    }
+
+    .spread-board-scroll {
+        max-height: none;
+        overflow: visible;
+        padding-right: 0;
+    }
+
+    .spread-board {
+        min-height: auto !important;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .spread-energy {
+        display: none;
+    }
+
+    .spread-node {
+        position: relative;
+        left: auto !important;
+        top: auto !important;
+        width: 100%;
+        transform: none !important;
+        padding-top: 10px;
+    }
+
+    .spread-layout--celtic-cross .spread-node--2 .spread-node__card,
+    .spread-layout--celtic-cross .spread-node--2 .spread-node__card.is-reversed {
+        transform: none;
+    }
+
+    .fan-strip {
+        justify-content: flex-start;
+    }
+
+    .fan-card-button {
+        width: 76px;
+        margin-left: -44px;
+    }
+}
